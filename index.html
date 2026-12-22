@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raftaar Courier &amp; Logistics — Karachi (Sample Demo)</title>
+<meta name="description" content="Sample demo courier and logistics website for Pakistan: same day, overnight, standard, cargo and COD delivery with rate calculator, parcel booking and tracking.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0b2a4a;--navy2:#123a63;--orange:#f97316;--orange2:#ea580c;--bg:#f4f7fb;--card:#fff;--ink:#17263a;--mut:#5b6b7f;--line:#dde6f0;--green:#15803d;--red:#dc2626;--amber:#b45309;--r:16px}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+img{max-width:100%;display:block}
+a{color:var(--navy2)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+.topbar{background:var(--navy);color:#cfe0f2;font-size:.85rem;padding:7px 0}
+.topbar .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.sample{background:#fef3c7;color:#92400e;font-weight:700;border-radius:99px;padding:1px 10px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.nav{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.25rem;color:var(--navy)}
+.logo span{color:var(--orange)}
+.logo small{display:block;font-size:.68rem;letter-spacing:.14em;color:var(--mut);font-weight:700}
+.mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;display:grid;place-items:center;font-size:1.3rem}
+nav.links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav.links a{text-decoration:none;color:var(--ink);font-weight:600;font-size:.92rem;padding:8px 10px;border-radius:9px}
+nav.links a:hover{background:var(--bg);color:var(--orange2)}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--orange);color:#fff;font-weight:800;padding:12px 20px;border-radius:12px;font-size:.98rem;text-decoration:none;text-align:center}
+.btn:hover{background:var(--orange2)}
+.btn.alt{background:var(--navy)} .btn.alt:hover{background:var(--navy2)}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn.small{padding:8px 14px;font-size:.88rem;border-radius:10px}
+.btn.danger{background:var(--red)} .btn.green{background:var(--green)}
+.hero{background:linear-gradient(120deg,var(--navy) 55%,var(--navy2));color:#fff}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;padding:44px 16px;align-items:center}
+.hero h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.12}
+.hero h1 em{color:#fdba74;font-style:normal}
+.hero p{color:#d7e6f5;margin:14px 0 20px;max-width:34rem}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero figure{border-radius:20px;overflow:hidden;border:4px solid rgba(255,255,255,.25)}
+.hero figure img{width:100%;height:380px;object-fit:cover;object-position:top}
+.hero figcaption{background:rgba(0,0,0,.35);font-size:.82rem;padding:8px 12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:12px;text-align:center}
+.stat b{font-size:1.3rem;display:block;color:#fdba74}.stat span{font-size:.8rem;color:#d7e6f5}
+section{padding:52px 0}
+h2{font-size:clamp(1.5rem,4vw,2.1rem);color:var(--navy);line-height:1.2}
+.sub{color:var(--mut);margin:8px 0 26px;max-width:44rem}
+.kicker{color:var(--orange2);font-weight:900;letter-spacing:.12em;font-size:.78rem;text-transform:uppercase}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 2px 10px rgba(11,42,74,.05)}
+.card h3{color:var(--navy);margin-bottom:6px}
+.icon{width:48px;height:48px;border-radius:13px;background:#fff1e6;display:grid;place-items:center;font-size:1.45rem;margin-bottom:12px}
+.price{font-size:1.35rem;font-weight:900;color:var(--orange2)}
+.mut{color:var(--mut);font-size:.92rem}
+ul.tick{list-style:none;margin-top:10px} ul.tick li{padding:3px 0 3px 24px;position:relative;font-size:.93rem}
+ul.tick li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:900}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r);overflow:hidden;font-size:.93rem}
+th{background:var(--navy);color:#fff;text-align:left;padding:12px}
+td{padding:11px 12px;border-top:1px solid var(--line)}
+tr:nth-child(even) td{background:#f8fafc}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+label{font-weight:700;font-size:.9rem;display:block;margin-bottom:5px}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:11px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid #fdba74;border-color:var(--orange)}
+.field{margin-bottom:14px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.result{background:#fff7ed;border:1.5px dashed var(--orange);border-radius:14px;padding:16px;margin-top:16px}
+.result .big{font-size:1.7rem;font-weight:900;color:var(--navy)}
+.hidden{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:7px 14px;font-weight:600;font-size:.9rem}
+.chip b{color:var(--orange2)}
+figure.gal{border-radius:var(--r);overflow:hidden;background:#fff;border:1px solid var(--line);cursor:zoom-in}
+figure.gal img{width:100%;height:230px;object-fit:cover}
+figure.gal figcaption{padding:12px 14px;font-size:.9rem}
+figure.gal figcaption b{color:var(--navy);display:block}
+.avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--orange));color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.05rem;flex:none}
+.person{display:flex;gap:14px;align-items:flex-start}
+.stars{color:#f59e0b;letter-spacing:2px}
+.faq{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:10px;overflow:hidden}
+.faq button{width:100%;text-align:left;background:none;border:0;font:inherit;font-weight:800;color:var(--navy);padding:16px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.faq .ans{padding:0 16px 16px;color:var(--mut);display:none}
+.faq.open .ans{display:block}
+.timeline{list-style:none;margin:18px 0 4px}
+.timeline li{position:relative;padding:0 0 22px 36px;color:var(--mut)}
+.timeline li:before{content:"";position:absolute;left:9px;top:22px;bottom:0;width:3px;background:var(--line)}
+.timeline li:last-child:before{display:none}
+.timeline .dot{position:absolute;left:0;top:2px;width:21px;height:21px;border-radius:50%;background:#fff;border:3px solid var(--line);display:grid;place-items:center;font-size:.65rem;color:#fff}
+.timeline li.done{color:var(--ink)} .timeline li.done .dot{background:var(--green);border-color:var(--green)}
+.timeline li.now{color:var(--ink);font-weight:700} .timeline li.now .dot{background:var(--orange);border-color:var(--orange)}
+.badge{display:inline-block;padding:2px 11px;border-radius:99px;font-size:.78rem;font-weight:800;background:#e0ecfa;color:var(--navy)}
+.badge.orange{background:#ffedd5;color:var(--amber)} .badge.green{background:#dcfce7;color:var(--green)} .badge.red{background:#fee2e2;color:var(--red)}
+.booking{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;background:#fff}
+.booking .head{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.booking .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.booking select{width:auto;flex:1;min-width:160px}
+.note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;padding:16px;font-size:.93rem}
+.warn{background:#fef3c7;border-color:#fde68a}
+footer{background:var(--navy);color:#cfe0f2;padding:44px 0 24px;font-size:.93rem}
+footer h3{color:#fff;margin-bottom:10px}
+footer a{color:#fdba74;text-decoration:none}
+.modal{position:fixed;inset:0;background:rgba(5,20,38,.85);z-index:100;display:grid;place-items:center;padding:18px}
+.modal img{max-height:82vh;border-radius:16px}
+.modal .cap{color:#fff;text-align:center;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:13px 20px;border-radius:12px;font-weight:700;z-index:120;box-shadow:0 8px 30px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.g3,.g4{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}nav.links{margin-left:0}}
+@media(max-width:560px){.g2,.g3,.g4,.frow{grid-template-columns:1fr}.hero figure img{height:300px}section{padding:38px 0}.btn{width:auto}}
+</style></head>
+<body>
+<div class="topbar"><div class="wrap">
+<span>📍 Head Office (sample): Shahrah-e-Faisal, Karachi &nbsp;·&nbsp; ☎ 021-3456-7890 (sample)</span>
+<span><span class="sample">SAMPLE DEMO</span> &nbsp;Mon–Sat 9:00 AM – 9:00 PM PKT</span>
+</div></div>
+
+<header><div class="wrap nav">
+<a class="logo" href="#top" style="text-decoration:none"><span class="mark">🚚</span><span>Raftaar<span>.</span><small>COURIER &amp; LOGISTICS</small></span></a>
+<nav class="links">
+<a href="#services">Services</a><a href="#rates">Rates</a><a href="#calculator">Calculator</a>
+<a href="#book">Book Parcel</a><a href="#track">Track</a><a href="#coverage">Coverage</a>
+<a href="#team">Team</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a><a href="#admin">Admin</a>
+</nav></div></header>
+
+<div class="hero" id="top"><div class="wrap">
+<div>
+<span class="sample">Sample company — demo website</span>
+<h1 style="margin-top:12px">Your parcel, delivered <em>fast &amp; safe</em> across Pakistan.</h1>
+<p>Raftaar Courier &amp; Logistics (sample name) offers same-day delivery in Karachi, overnight service to major cities, nationwide standard parcels, heavy cargo and Cash on Delivery (COD) for online sellers — with live tracking on every booking.</p>
+<div class="cta"><a class="btn" href="#book">📦 Book a Parcel</a><a class="btn ghost" href="#track">🔎 Track Parcel</a><a class="btn alt" href="#calculator">🧮 Check Rates</a></div>
+<div class="stats">
+<div class="stat"><b>40+</b><span>Cities covered (sample)</span></div>
+<div class="stat"><b>Same Day</b><span>Within Karachi</span></div>
+<div class="stat"><b>24–72 hrs</b><span>Nationwide delivery</span></div>
+<div class="stat"><b>COD</b><span>Cash on Delivery</span></div>
+</div></div>
+<figure><img src="__PIC0__" alt="Courier rider holding a parcel beside his motorbike in Karachi">
+<figcaption>Our rider Ahmed Raza with a parcel ready for same-day delivery in Karachi. (Sample photo)</figcaption></figure>
+</div></div>
+
+<section id="services"><div class="wrap">
+<p class="kicker">What we do</p><h2>Our Services &amp; Sample Rates</h2>
+<p class="sub">All prices below are <b>sample PKR rates</b> for this demo — a real company would set its own tariff. Every service includes free doorstep pickup in Karachi, SMS-style tracking updates and proof of delivery.</p>
+<div class="grid g3" id="serviceCards"></div>
+</div></section>
+
+<section id="rates" style="background:#fff"><div class="wrap">
+<p class="kicker">Tariff chart</p><h2>Rate Chart by Zone (Sample)</h2>
+<p class="sub">Base rate covers the first 0.5 kg. Extra weight is charged per additional 0.5 kg. Fuel surcharge and GST are already included in these sample rates.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Service</th><th>Same City</th><th>Same Province</th><th>Other Province</th><th>Remote Areas*</th><th>Delivery Time</th></tr></thead>
+<tbody id="rateRows"></tbody></table></div>
+<p class="mut" style="margin-top:10px">* Remote areas (sample): Gilgit, Skardu, Chitral, Turbat, Gwadar and similar far-flung stations. COD fee: 2% of collected amount, minimum PKR 100 (sample). Fragile / insurance cover: 1% of declared value (sample).</p>
+</div></section>
+
+<section id="calculator"><div class="wrap">
+<p class="kicker">Instant quote</p><h2>Rate Calculator</h2>
+<p class="sub">Choose the service, cities and weight to see an instant sample price — the same calculation is used when you book.</p>
+<div class="grid g2">
+<div class="card">
+<div class="field"><label for="cService">Service</label><select id="cService"></select></div>
+<div class="frow">
+<div class="field"><label for="cFrom">From City</label><select id="cFrom"></select></div>
+<div class="field"><label for="cTo">To City</label><select id="cTo"></select></div>
+</div>
+<div class="frow">
+<div class="field"><label for="cWeight">Weight (kg)</label><input id="cWeight" type="number" min="0.1" step="0.1" value="1"></div>
+<div class="field"><label for="cCod">COD Amount (PKR, optional)</label><input id="cCod" type="number" min="0" step="50" value="0"></div>
+</div>
+<button class="btn" id="cBtn" type="button">Calculate Price</button>
+<div class="result hidden" id="cResult"></div>
+</div>
+<div class="card">
+<h3>How the price is calculated</h3>
+<ul class="tick">
+<li>Zone is decided from the two cities: Same City, Same Province, Other Province or Remote.</li>
+<li>Base rate covers first 0.5 kg; each extra 0.5 kg adds the per-kg charge.</li>
+<li>COD adds 2% of the cash to collect (minimum PKR 100).</li>
+<li>Same Day service is available for Karachi → Karachi only.</li>
+<li>Volumetric weight may apply for large, light boxes in a real operation.</li>
+</ul>
+<div class="note" style="margin-top:14px">💡 <b>Try it:</b> Overnight, Karachi → Lahore, 1 kg gives an instant sample quote. Then press “Book a Parcel” and the same price appears on your booking.</div>
+</div></div></div></section>
+
+<section id="book" style="background:#fff"><div class="wrap">
+<p class="kicker">Doorstep pickup</p><h2>Book a Parcel</h2>
+<p class="sub">Fill in sender and receiver details. You will instantly get a tracking number, and the booking will appear in the Admin panel below. Bookings are saved in this browser only (demo).</p>
+<form id="bookForm" novalidate>
+<div class="grid g2">
+<div class="card"><h3>👤 Sender Details</h3>
+<div class="field"><label for="sName">Sender Full Name *</label><input id="sName" placeholder="e.g. Muhammad Ali" autocomplete="name"></div>
+<div class="frow">
+<div class="field"><label for="sPhone">Sender Mobile *</label><input id="sPhone" placeholder="03XX-XXXXXXX" inputmode="tel"></div>
+<div class="field"><label for="sCity">Pickup City *</label><select id="sCity"></select></div>
+</div>
+<div class="field"><label for="sAddr">Pickup Address *</label><textarea id="sAddr" rows="2" placeholder="House / shop, street, area"></textarea></div>
+<div class="frow">
+<div class="field"><label for="pickDate">Pickup Date</label><input id="pickDate" type="date"></div>
+<div class="field"><label for="pickSlot">Pickup Time Slot</label><select id="pickSlot">
+<option>9:00 AM – 12:00 PM</option><option>12:00 PM – 3:00 PM</option><option selected>3:00 PM – 6:00 PM</option><option>6:00 PM – 9:00 PM</option></select></div>
+</div></div>
+<div class="card"><h3>📍 Receiver Details</h3>
+<div class="field"><label for="rName">Receiver Full Name *</label><input id="rName" placeholder="e.g. Fatima Noor"></div>
+<div class="frow">
+<div class="field"><label for="rPhone">Receiver Mobile *</label><input id="rPhone" placeholder="03XX-XXXXXXX" inputmode="tel"></div>
+<div class="field"><label for="rCity">Delivery City *</label><select id="rCity"></select></div>
+</div>
+<div class="field"><label for="rAddr">Delivery Address *</label><textarea id="rAddr" rows="2" placeholder="House / office, street, area, landmark"></textarea></div>
+<div class="field"><label for="notes">Delivery Notes (optional)</label><input id="notes" placeholder="e.g. Call before delivery, fragile item"></div>
+</div></div>
+<div class="card" style="margin-top:16px"><h3>📦 Parcel &amp; Payment</h3>
+<div class="grid g4">
+<div class="field"><label for="bService">Service *</label><select id="bService"></select></div>
+<div class="field"><label for="bType">Parcel Type</label><select id="bType">
+<option>Documents</option><option selected>Parcel / Box</option><option>Fragile Item</option><option>Electronics</option><option>Clothes / Fashion</option><option>Heavy Cargo</option></select></div>
+<div class="field"><label for="bWeight">Weight (kg) *</label><input id="bWeight" type="number" min="0.1" step="0.1" value="1"></div>
+<div class="field"><label for="bCod">COD Amount (PKR)</label><input id="bCod" type="number" min="0" step="50" value="0"></div>
+</div>
+<div class="frow">
+<div class="field"><label for="bPay">Delivery Charges Paid By</label><select id="bPay">
+<option>Sender (prepaid)</option><option>Receiver (pay on delivery)</option><option>Monthly Account (business)</option></select></div>
+<div class="field"><label>Estimated Charges (sample)</label><div class="result" id="bEstimate" style="margin-top:0;padding:11px 14px"></div></div>
+</div>
+<button class="btn" type="submit" style="width:100%;padding:15px">✅ Confirm Booking &amp; Get Tracking Number</button>
+<div class="result hidden" id="bookDone"></div>
+</div></form></div></section>
+
+<section id="track"><div class="wrap">
+<p class="kicker">Live status</p><h2>Track Your Parcel</h2>
+<p class="sub">Enter the tracking number from your booking confirmation. Try a sample: <b>RFT-1001</b>, <b>RFT-1002</b> or <b>RFT-1003</b>.</p>
+<div class="grid g2">
+<div class="card">
+<div class="field"><label for="tInput">Tracking Number</label><input id="tInput" placeholder="e.g. RFT-1001" style="text-transform:uppercase"></div>
+<button class="btn alt" id="tBtn" type="button" style="width:100%">🔎 Track Parcel</button>
+<div id="tResult"></div>
+</div>
+<div class="card"><h3>What each status means</h3>
+<ul class="tick">
+<li><b>Booked</b> — booking received, pickup scheduled.</li>
+<li><b>Picked Up</b> — rider has collected the parcel.</li>
+<li><b>At Sorting Hub</b> — parcel scanned at our Karachi hub.</li>
+<li><b>Out for Delivery</b> — parcel is with the delivery rider.</li>
+<li><b>Delivered</b> — handed over; COD collected if applicable.</li>
+</ul>
+<p class="mut" style="margin-top:10px">In this demo, the Admin panel can change a parcel's status and tracking updates instantly.</p>
+</div></div></div></section>
+
+<section id="coverage" style="background:#fff"><div class="wrap">
+<p class="kicker">Network</p><h2>Coverage Cities (Sample)</h2>
+<p class="sub">Sample network of 24 cities shown below. Same-day service in Karachi; overnight to Lahore, Islamabad, Rawalpindi and Faisalabad; standard delivery everywhere else.</p>
+<div class="chips" id="cityChips"></div>
+<div class="grid g3" style="margin-top:22px">
+<div class="card"><h3>🏙️ Karachi Hub</h3><p class="mut">Shahrah-e-Faisal (sample address)<br>Sorting, same-day dispatch &amp; COD office<br>Open Mon–Sat, 9 AM – 9 PM</p></div>
+<div class="card"><h3>🏙️ Lahore Station</h3><p class="mut">Ferozepur Road (sample address)<br>Overnight arrivals &amp; Punjab distribution<br>Open Mon–Sat, 9 AM – 8 PM</p></div>
+<div class="card"><h3>🏙️ Islamabad Station</h3><p class="mut">I-9 Industrial Area (sample address)<br>Capital &amp; northern region distribution<br>Open Mon–Sat, 9 AM – 8 PM</p></div>
+</div></div></section>
+
+<section id="team"><div class="wrap">
+<p class="kicker">Meet the team</p><h2>Our Team (Sample Staff)</h2>
+<p class="sub">Sample staff list with roles, phone numbers and duty timings — a real client would replace these with their own team.</p>
+<div class="grid g3" id="teamGrid"></div>
+</div></section>
+
+<section id="gallery" style="background:#fff"><div class="wrap">
+<p class="kicker">Inside Raftaar</p><h2>Gallery</h2>
+<p class="sub">Tap any picture to view it larger. Each caption matches the picture it sits with.</p>
+<div class="grid g3">
+<figure class="gal" data-cap="Delivery van loading at the Lahore depot — overnight parcels being loaded for Karachi."><img src="__PIC1__" alt="Courier delivery van being loaded with parcels at a depot"><figcaption><b>Delivery Van — Lahore Depot</b>Overnight parcels being loaded for Karachi.</figcaption></figure>
+<figure class="gal" data-cap="Warehouse sorting hub — parcels scanned and sorted on the conveyor by city."><img src="__PIC2__" alt="Workers sorting parcels on a conveyor in a courier warehouse"><figcaption><b>Warehouse Sorting Hub</b>Parcels scanned and sorted by city.</figcaption></figure>
+<figure class="gal" data-cap="Careful packing — fragile items wrapped in bubble wrap before dispatch."><img src="__PIC3__" alt="Hands packing a parcel with bubble wrap"><figcaption><b>Packing Parcels</b>Fragile items wrapped in bubble wrap.</figcaption></figure>
+<figure class="gal" data-cap="Office counter — Ayesha Khan, Counter Officer, handing a booking receipt to a customer."><img src="__PIC4__" alt="Woman staff member at a courier office counter handing a receipt to a customer"><figcaption><b>Office Counter</b>Ayesha Khan handing a booking receipt to a customer.</figcaption></figure>
+<div class="card"><div class="icon">🛡️</div><h3>Safe Handling Promise</h3>
+<ul class="tick"><li>Every parcel scanned at pickup, hub and delivery</li><li>Fragile packing available at the counter</li><li>Declared-value cover up to PKR 100,000 (sample)</li><li>COD cash remitted to sellers within 48 hours (sample)</li></ul></div>
+</div></div></section>
+
+<section id="reviews"><div class="wrap">
+<p class="kicker">Customer words</p><h2>Testimonials (Sample)</h2>
+<p class="sub">Sample reviews for demo purposes only.</p>
+<div class="grid g3" id="reviewGrid"></div>
+</div></section>
+
+<section id="faq" style="background:#fff"><div class="wrap">
+<p class="kicker">Questions</p><h2>Frequently Asked Questions</h2>
+<p class="sub">Tap a question to open the answer.</p>
+<div id="faqList"></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<p class="kicker">Get in touch</p><h2>Contact &amp; Opening Hours</h2>
+<div class="grid g3">
+<div class="card"><div class="icon">📍</div><h3>Head Office (Sample)</h3><p class="mut">Raftaar Courier &amp; Logistics<br>Plot 12, Shahrah-e-Faisal,<br>Karachi, Sindh, Pakistan</p></div>
+<div class="card"><div class="icon">☎️</div><h3>Call / WhatsApp (Sample)</h3><p class="mut">UAN: 021-3456-7890<br>Mobile: 0300-1234567<br>Email: support@raftaar-demo.pk<br>Business accounts: sales@raftaar-demo.pk</p></div>
+<div class="card"><div class="icon">🕘</div><h3>Opening Hours</h3><p class="mut">Monday – Saturday: 9:00 AM – 9:00 PM<br>Sunday: 10:00 AM – 4:00 PM (Karachi hub)<br>Pickup cut-off for overnight: 7:00 PM<br>Same-day booking cut-off: 2:00 PM</p></div>
+</div>
+<div class="note warn" style="margin-top:20px">ℹ️ <b>Demo note:</b> This is a sample demo website. Company name, staff, phone numbers, prices and reviews are sample data. Bookings are saved only in this browser (localStorage) — real online booking, SMS updates and payments for all customers need a backend server and database, which can be added for a real client.</div>
+</div></section>
+
+<section id="admin" style="background:#eaf0f8"><div class="wrap">
+<p class="kicker">Staff only</p><h2>Admin Panel</h2>
+<p class="sub">Demo login — Username: <b>admin</b> &nbsp;·&nbsp; Password: <b>admin123</b></p>
+<div class="card hidden" id="loginCard" style="max-width:440px">
+<h3>🔐 Admin Login</h3>
+<div class="field" style="margin-top:12px"><label for="aUser">Username</label><input id="aUser" placeholder="admin"></div>
+<div class="field"><label for="aPass">Password</label><input id="aPass" type="password" placeholder="admin123"></div>
+<button class="btn alt" id="loginBtn" type="button" style="width:100%">Login</button>
+<p class="mut" id="loginErr" style="color:var(--red);margin-top:8px"></p>
+</div>
+<div class="hidden" id="adminPanel">
+<div class="grid g4" id="adminStats" style="margin-bottom:16px"></div>
+<div class="card" style="margin-bottom:16px">
+<div class="frow">
+<div class="field"><label for="aSearch">Search bookings</label><input id="aSearch" placeholder="Tracking no, sender, receiver, city…"></div>
+<div class="field"><label for="aFilter">Filter by status</label><select id="aFilter"><option value="">All Statuses</option></select></div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn small ghost" id="resetBtn" type="button">↺ Reset to Sample Bookings</button>
+<button class="btn small danger" id="logoutBtn" type="button">Logout</button>
+</div></div>
+<div id="bookingList"></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+<div class="grid g3">
+<div><h3>Raftaar Courier &amp; Logistics</h3><p>Sample demo company based in Karachi, Pakistan. Same day, overnight, standard, cargo and COD delivery nationwide.</p></div>
+<div><h3>Quick Links</h3><p><a href="#services">Services</a> · <a href="#calculator">Rate Calculator</a><br><a href="#book">Book a Parcel</a> · <a href="#track">Track Parcel</a><br><a href="#coverage">Coverage</a> · <a href="#faq">FAQ</a></p></div>
+<div><h3>Contact (Sample)</h3><p>Shahrah-e-Faisal, Karachi<br>021-3456-7890 · 0300-1234567<br>support@raftaar-demo.pk<br>Mon–Sat 9 AM – 9 PM PKT</p></div>
+</div>
+<p style="margin-top:26px;border-top:1px solid rgba(255,255,255,.2);padding-top:16px">© 2026 Raftaar Courier &amp; Logistics (sample demo). All names, prices and data are sample. Real bookings need a backend &amp; database.</p>
+</div></footer>
+
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+
+<script src="pics1.js"></script><script src="pics2.js"></script><script src="pics3.js"></script><script src="pics4.js"></script><script src="pics5.js"></script><script src="pics6.js"></script><script src="pics7.js"></script><script src="pics8.js"></script><script src="pics9.js"></script><script src="pics10.js"></script><script src="pics11.js"></script><script src="pics12.js"></script><script src="pics13.js"></script><script src="pics14.js"></script><script src="pics15.js"></script><script>(function(){var P=window.__P||[];document.querySelectorAll("img").forEach(function(im){var m=/^__PIC(\d+)__$/.exec(im.getAttribute("src")||"");if(m)im.src=P[+m[1]];});document.querySelectorAll("style").forEach(function(st){st.textContent=st.textContent.replace(/__PIC(\d+)__/g,function(_,n){return P[+n];});});document.querySelectorAll("[style]").forEach(function(el){var v=el.getAttribute("style");if(v&&v.indexOf("__PIC")>-1)el.setAttribute("style",v.replace(/__PIC(\d+)__/g,function(_,n){return P[+n];}));});})();</script><script>
+"use strict";
+/* ===== Sample data (edit here for a real client) ===== */
+var CITIES=[
+["Karachi","Sindh"],["Hyderabad","Sindh"],["Sukkur","Sindh"],["Larkana","Sindh"],["Mirpur Khas","Sindh"],
+["Lahore","Punjab"],["Faisalabad","Punjab"],["Rawalpindi","Punjab"],["Multan","Punjab"],["Gujranwala","Punjab"],["Sialkot","Punjab"],["Bahawalpur","Punjab"],["Sargodha","Punjab"],
+["Islamabad","ICT"],["Peshawar","KPK"],["Abbottabad","KPK"],["Mardan","KPK"],["Swat (Mingora)","KPK"],
+["Quetta","Balochistan"],["Gwadar","Balochistan","remote"],["Turbat","Balochistan","remote"],
+["Gilgit","Gilgit-Baltistan","remote"],["Skardu","Gilgit-Baltistan","remote"],["Muzaffarabad","AJK"]];
+var SERVICES=[
+{id:"sameday",icon:"⚡",name:"Same Day Delivery",time:"Within 4–6 hours (Karachi only)",desc:"Urgent documents and parcels delivered the same day inside Karachi. Book before 2:00 PM.",rates:{"Same City":350,"Same Province":0,"Other Province":0,"Remote":0},per:120,points:["Karachi → Karachi only","Free doorstep pickup","Live rider tracking (demo)"]},
+{id:"overnight",icon:"🌙",name:"Overnight Express",time:"Next working day",desc:"Our fastest nationwide service — parcels reach Lahore, Islamabad and other major cities the next working day.",rates:{"Same City":300,"Same Province":450,"Other Province":650,"Remote":1100},per:180,points:["Pickup cut-off 7:00 PM","Priority hub sorting","Proof of delivery"]},
+{id:"standard",icon:"📦",name:"Standard Parcel",time:"2–4 working days",desc:"Economical everyday parcel service for families and small businesses, delivered nationwide.",rates:{"Same City":200,"Same Province":300,"Other Province":450,"Remote":800},per:110,points:["Best value for non-urgent parcels","Free pickup in Karachi","Tracking on every parcel"]},
+{id:"cargo",icon:"🚛",name:"Heavy Cargo",time:"3–6 working days",desc:"Furniture, machinery, bulk cartons and pallet loads moved by road freight between major cities.",rates:{"Same City":1500,"Same Province":2500,"Other Province":4000,"Remote":7000},per:90,points:["For parcels above 20 kg","Warehouse-to-warehouse or door delivery","Forklift handling at hubs"]},
+{id:"cod",icon:"💵",name:"Cash on Delivery (COD)",time:"2–3 working days",desc:"For online sellers: we deliver your order, collect cash from the buyer and remit it to you within 48 hours (sample).",rates:{"Same City":250,"Same Province":350,"Other Province":500,"Remote":900},per:130,points:["COD fee 2% (min PKR 100)","Remittance in 48 hours (sample)","Returns handling available"]},
+{id:"docs",icon:"✉️",name:"Documents & Letters",time:"1–2 working days",desc:"Legal papers, university documents, bank letters and contracts in a sealed security envelope.",rates:{"Same City":180,"Same Province":280,"Other Province":420,"Remote":750},per:100,points:["Sealed security envelope","Receiver CNIC check option","Up to 0.5 kg included"]}];
+var STATUSES=["Booked","Picked Up","At Sorting Hub","Out for Delivery","Delivered"];
+var TEAM=[
+["Imran Sheikh","Operations Manager","0300-1112233","Mon–Sat · 9 AM – 6 PM","IS"],
+["Ayesha Khan","Counter Officer (Karachi Head Office)","0301-2223344","Mon–Sat · 9 AM – 5 PM","AK"],
+["Ahmed Raza","Same-Day Rider Lead, Karachi","0321-3334455","Mon–Sat · 8 AM – 8 PM","AR"],
+["Bilal Hussain","Warehouse Supervisor","0333-4445566","Mon–Sat · 7 AM – 4 PM","BH"],
+["Sana Tariq","Customer Support Executive","0345-5556677","Mon–Sat · 9 AM – 9 PM","ST"],
+["Usman Ghani","COD Accounts Officer","0312-6667788","Mon–Fri · 10 AM – 6 PM","UG"]];
+var REVIEWS=[
+["Hira Shahid","Online seller, Karachi",5,"My COD parcels reach Lahore next day and cash comes back in two days. Tracking updates keep my customers happy. (Sample review)"],
+["Kamran Aslam","Business owner, Lahore",5,"We send 30–40 cartons a week with the cargo service. Rates are clear and the hub team always answers the phone. (Sample review)"],
+["Maryam Iqbal","Student, Islamabad",4,"Sent my university documents from Karachi — sealed envelope, delivered in two days, and I could track every step. (Sample review)"]];
+var FAQS=[
+["How do I book a parcel?","Use the Book a Parcel form above, call 021-3456-7890 (sample), or visit our Karachi counter. You get a tracking number instantly and our rider picks up from your door in the selected time slot."],
+["What are the sample delivery charges?","Standard parcels start at PKR 200 within the same city and PKR 450 to another province for the first 0.5 kg (sample rates). Use the Rate Calculator for an exact quote by weight and cities."],
+["How does Cash on Delivery (COD) work?","We deliver your product, collect the cash from your buyer, and remit it to your bank or mobile wallet within 48 hours (sample). The COD fee is 2% of the collected amount, minimum PKR 100."],
+["Which items cannot be sent?","Cash, jewellery, illegal items, flammable liquids, loose batteries and perishable food without special packing cannot be accepted (sample policy). Fragile items must be declared at booking."],
+["What if my parcel is delayed or damaged?","Track it first with your tracking number. If it is delayed beyond the promised time, call support with the tracking number. Declared-value cover up to PKR 100,000 is available for 1% of the value (sample)."],
+["Do you deliver on Sunday?","The Karachi hub is open Sunday 10 AM – 4 PM for drop-offs and same-day delivery (sample). Nationwide dispatch resumes Monday morning."]];
+var SAMPLE_BOOKINGS=[
+{tracking:"RFT-1001",sender:"Hira Shahid",sPhone:"0300-1234567",from:"Karachi",sAddr:"Gulshan-e-Iqbal, Karachi",receiver:"Ali Hamza",rPhone:"0321-7654321",to:"Lahore",rAddr:"DHA Phase 5, Lahore",service:"Cash on Delivery (COD)",type:"Clothes / Fashion",weight:1.5,cod:4500,price:635,status:"Out for Delivery",date:"2026-12-21",slot:"3:00 PM – 6:00 PM",pay:"Sender (prepaid)",notes:"Call before delivery"},
+{tracking:"RFT-1002",sender:"Kamran Aslam",sPhone:"0333-9876543",from:"Lahore",sAddr:"Shah Alam Market, Lahore",receiver:"Nadia Farooq",rPhone:"0345-1122334",to:"Islamabad",rAddr:"F-10 Markaz, Islamabad",service:"Overnight Express",type:"Parcel / Box",weight:3,cod:0,price:1550,status:"At Sorting Hub",date:"2026-12-21",slot:"12:00 PM – 3:00 PM",pay:"Monthly Account (business)",notes:""},
+{tracking:"RFT-1003",sender:"Maryam Iqbal",sPhone:"0312-5556677",from:"Karachi",sAddr:"North Nazimabad, Karachi",receiver:"University Admissions Office",rPhone:"021-111222333",to:"Karachi",rAddr:"University Road, Karachi",service:"Same Day Delivery",type:"Documents",weight:0.4,cod:0,price:350,status:"Delivered",date:"2026-12-20",slot:"9:00 AM – 12:00 PM",pay:"Sender (prepaid)",notes:"Sealed envelope"}];
+
+/* ===== Helpers ===== */
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function pkr(n){return "PKR "+Math.round(n).toLocaleString("en-PK")}
+function toast(msg){var t=document.createElement("div");t.className="toast";t.textContent=msg;$("toastRoot").innerHTML="";$("toastRoot").appendChild(t);setTimeout(function(){t.remove()},3600)}
+function cityInfo(name){for(var i=0;i<CITIES.length;i++)if(CITIES[i][0]===name)return CITIES[i];return[name,""]}
+function zoneOf(from,to){if(from===to)return"Same City";var a=cityInfo(from),b=cityInfo(to);if(a[2]==="remote"||b[2]==="remote")return"Remote";if(a[1]===b[1])return"Same Province";return"Other Province"}
+function serviceById(id){for(var i=0;i<SERVICES.length;i++)if(SERVICES[i].id===id)return SERVICES[i];return SERVICES[2]}
+function quote(serviceId,from,to,weight,cod){
+ var s=serviceById(serviceId),zone=zoneOf(from,to),base=s.rates[zone];
+ if(!base)return{error:s.name+" is not available for "+from+" → "+to+" ("+zone+"). Please choose another service."};
+ weight=Math.max(0.1,parseFloat(weight)||0.1);cod=Math.max(0,parseFloat(cod)||0);
+ var extraSteps=Math.max(0,Math.ceil((weight-0.5)/0.5));
+ var extra=extraSteps*s.per;
+ var codFee=cod>0?Math.max(100,Math.round(cod*0.02)):0;
+ return{service:s,zone:zone,base:base,extra:extra,extraSteps:extraSteps,codFee:codFee,total:base+extra+codFee,weight:weight,cod:cod};
+}
+function quoteHtml(q){
+ if(q.error)return '<p style="color:var(--red);font-weight:700">'+esc(q.error)+'</p>';
+ return '<div class="mut">'+esc(q.service.name)+' · '+esc(q.zone)+' zone · '+q.weight+' kg · '+esc(q.service.time)+'</div>'
+ +'<div class="big">'+pkr(q.total)+'</div>'
+ +'<div class="mut">Base (first 0.5 kg): '+pkr(q.base)
+ +(q.extra?' · Extra weight ('+q.extraSteps+' × 0.5 kg): '+pkr(q.extra):'')
+ +(q.codFee?' · COD fee on '+pkr(q.cod)+': '+pkr(q.codFee):'')
+ +'<br>Sample rate — final charges confirmed at pickup.</div>';
+}
+
+/* ===== Storage ===== */
+var KEY="raftaar_bookings_v1";
+function loadBookings(){try{var raw=localStorage.getItem(KEY);if(raw){var arr=JSON.parse(raw);if(Array.isArray(arr))return arr}}catch(e){}return JSON.parse(JSON.stringify(SAMPLE_BOOKINGS))}
+function saveBookings(){try{localStorage.setItem(KEY,JSON.stringify(bookings))}catch(e){toast("Browser storage is full — booking kept for this session only.")}}
+var bookings=loadBookings();
+if(!localStorage.getItem(KEY))saveBookings();
+
+/* ===== Build static sections ===== */
+$("serviceCards").innerHTML=SERVICES.map(function(s){
+ var from=Math.min.apply(null,Object.keys(s.rates).map(function(k){return s.rates[k]}).filter(function(v){return v>0}));
+ return '<div class="card"><div class="icon">'+s.icon+'</div><h3>'+esc(s.name)+'</h3>'
+ +'<p class="mut">'+esc(s.desc)+'</p><p style="margin-top:10px"><span class="price">'+pkr(from)+'</span> <span class="mut">starting (sample)</span></p>'
+ +'<p class="mut">⏱ '+esc(s.time)+'</p><ul class="tick">'+s.points.map(function(p){return"<li>"+esc(p)+"</li>"}).join("")+'</ul></div>';
+}).join("");
+$("rateRows").innerHTML=SERVICES.map(function(s){
+ function c(z){return s.rates[z]?pkr(s.rates[z]):"—"}
+ return "<tr><td><b>"+s.icon+" "+esc(s.name)+"</b><br><span class='mut'>extra 0.5 kg: "+pkr(s.per)+"</span></td><td>"+c("Same City")+"</td><td>"+c("Same Province")+"</td><td>"+c("Other Province")+"</td><td>"+c("Remote")+"</td><td>"+esc(s.time)+"</td></tr>";
+}).join("");
+$("cityChips").innerHTML=CITIES.map(function(c){return '<span class="chip">'+esc(c[0])+' <b>· '+esc(c[1])+'</b></span>'}).join("");
+$("teamGrid").innerHTML=TEAM.map(function(t){
+ return '<div class="card"><div class="person"><div class="avatar">'+t[4]+'</div><div><h3>'+esc(t[0])+'</h3>'
+ +'<p class="mut"><b>'+esc(t[1])+'</b><br>☎ '+esc(t[2])+' (sample)<br>🕘 '+esc(t[3])+'</p></div></div></div>';
+}).join("");
+$("reviewGrid").innerHTML=REVIEWS.map(function(r){
+ var stars="★★★★★".slice(0,r[2])+"☆☆☆☆☆".slice(0,5-r[2]);
+ return '<div class="card"><div class="stars">'+stars+'</div><p style="margin:10px 0">“'+esc(r[3])+'”</p>'
+ +'<div class="person"><div class="avatar">'+esc(r[0].split(" ").map(function(w){return w[0]}).join(""))+'</div><div><b>'+esc(r[0])+'</b><br><span class="mut">'+esc(r[1])+'</span></div></div></div>';
+}).join("");
+$("faqList").innerHTML=FAQS.map(function(f,i){
+ return '<div class="faq"><button type="button" data-faq="'+i+'"><span>'+esc(f[0])+'</span><span>+</span></button><div class="ans">'+esc(f[1])+'</div></div>';
+}).join("");
+$("faqList").addEventListener("click",function(e){
+ var btn=e.target.closest("[data-faq]");if(!btn)return;
+ var box=btn.parentElement,open=box.classList.contains("open");
+ document.querySelectorAll(".faq.open").forEach(function(x){x.classList.remove("open");x.querySelector("button span:last-child").textContent="+"});
+ if(!open){box.classList.add("open");btn.querySelector("span:last-child").textContent="−"}
+});
+
+/* ===== Selects ===== */
+function fillCities(id,def){$(id).innerHTML=CITIES.map(function(c){return '<option'+(c[0]===def?" selected":"")+'>'+esc(c[0])+"</option>"}).join("")}
+function fillServices(id,def){$(id).innerHTML=SERVICES.map(function(s){return '<option value="'+s.id+'"'+(s.id===def?" selected":"")+'>'+s.icon+" "+esc(s.name)+"</option>"}).join("")}
+fillServices("cService","overnight");fillCities("cFrom","Karachi");fillCities("cTo","Lahore");
+fillCities("sCity","Karachi");fillCities("rCity","Lahore");fillServices("bService","standard");
+$("aFilter").innerHTML='<option value="">All Statuses</option>'+STATUSES.map(function(s){return"<option>"+s+"</option>"}).join("");
+var today=new Date();$("pickDate").value=today.toISOString().slice(0,10);$("pickDate").min=today.toISOString().slice(0,10);
+
+/* ===== Calculator ===== */
+function runCalc(){
+ var q=quote($("cService").value,$("cFrom").value,$("cTo").value,$("cWeight").value,$("cCod").value);
+ var box=$("cResult");box.classList.remove("hidden");box.innerHTML=quoteHtml(q);
+}
+$("cBtn").addEventListener("click",runCalc);
+["cService","cFrom","cTo","cWeight","cCod"].forEach(function(id){$(id).addEventListener("change",runCalc);$(id).addEventListener("input",runCalc)});
+runCalc();
+
+/* ===== Booking ===== */
+function bookingQuote(){return quote($("bService").value,$("sCity").value,$("rCity").value,$("bWeight").value,$("bCod").value)}
+function refreshEstimate(){$("bEstimate").innerHTML=quoteHtml(bookingQuote())}
+["bService","sCity","rCity","bWeight","bCod"].forEach(function(id){$(id).addEventListener("change",refreshEstimate);$(id).addEventListener("input",refreshEstimate)});
+refreshEstimate();
+$("bookForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var req=[["sName","sender name"],["sPhone","sender mobile"],["sAddr","pickup address"],["rName","receiver name"],["rPhone","receiver mobile"],["rAddr","delivery address"]];
+ for(var i=0;i<req.length;i++){if(!$(req[i][0]).value.trim()){toast("Please enter "+req[i][1]+".");$(req[i][0]).focus();return}}
+ var phoneOk=/^[0-9+\-\s]{10,15}$/;
+ if(!phoneOk.test($("sPhone").value.trim())||!phoneOk.test($("rPhone").value.trim())){toast("Please enter a valid mobile number, e.g. 0300-1234567.");return}
+ var q=bookingQuote();if(q.error){toast(q.error);return}
+ var num=1000+bookings.length+Math.floor(Math.random()*900);
+ var tracking="RFT-"+num;
+ while(bookings.some(function(b){return b.tracking===tracking})){num++;tracking="RFT-"+num}
+ var b={tracking:tracking,sender:$("sName").value.trim(),sPhone:$("sPhone").value.trim(),from:$("sCity").value,sAddr:$("sAddr").value.trim(),
+ receiver:$("rName").value.trim(),rPhone:$("rPhone").value.trim(),to:$("rCity").value,rAddr:$("rAddr").value.trim(),
+ service:q.service.name,type:$("bType").value,weight:q.weight,cod:q.cod,price:q.total,status:"Booked",
+ date:$("pickDate").value||today.toISOString().slice(0,10),slot:$("pickSlot").value,pay:$("bPay").value,notes:$("notes").value.trim()};
+ bookings.unshift(b);saveBookings();renderAdmin();
+ var done=$("bookDone");done.classList.remove("hidden");
+ done.innerHTML='<h3 style="color:var(--green)">✅ Booking Confirmed!</h3>'
+ +'<p>Your tracking number is</p><div class="big">'+esc(tracking)+'</div>'
+ +'<p class="mut">'+esc(b.from)+' → '+esc(b.to)+' · '+esc(b.service)+' · '+b.weight+' kg · Charges '+pkr(b.price)+' (sample)'
+ +(b.cod?' · COD to collect: '+pkr(b.cod):'')+'<br>Pickup: '+esc(b.date)+' · '+esc(b.slot)+' · Paid by: '+esc(b.pay)
+ +'<br>Save this number and use <b>Track Parcel</b> below to follow your parcel. Status: <span class="badge">Booked</span></p>'
+ +'<p style="margin-top:10px"><button class="btn small alt" type="button" data-tracknow="'+esc(tracking)+'">Track This Parcel</button></p>';
+ done.scrollIntoView({behavior:"smooth",block:"center"});
+ toast("Booking confirmed: "+tracking);
+});
+document.addEventListener("click",function(e){
+ var t=e.target.closest("[data-tracknow]");
+ if(t){$("tInput").value=t.getAttribute("data-tracknow");runTrack();document.getElementById("track").scrollIntoView({behavior:"smooth"})}
+});
+
+/* ===== Tracking ===== */
+function statusBadge(s){var cls=s==="Delivered"?"green":(s==="Booked"?"":"orange");return '<span class="badge '+cls+'">'+esc(s)+"</span>"}
+function runTrack(){
+ var code=$("tInput").value.trim().toUpperCase(),box=$("tResult");
+ if(!code){box.innerHTML='<div class="result"><p style="color:var(--red);font-weight:700">Please enter a tracking number.</p></div>';return}
+ var b=null;for(var i=0;i<bookings.length;i++)if(bookings[i].tracking.toUpperCase()===code)b=bookings[i];
+ if(!b){box.innerHTML='<div class="result"><p style="color:var(--red);font-weight:700">No parcel found for “'+esc(code)+'”.</p><p class="mut">Check the number and try again, or try sample RFT-1001.</p></div>';return}
+ var idx=STATUSES.indexOf(b.status);
+ var steps=STATUSES.map(function(s,i){
+  var cls=i<idx?"done":(i===idx?(s==="Delivered"?"done":"now"):"");
+  var mark=i<idx||s==="Delivered"&&i===idx?"✓":"●";
+  var where=[b.from+" — booking received, pickup "+b.date+" ("+b.slot+")",
+   "Collected from "+b.sender+", "+b.from,
+   "Scanned at sorting hub, on its way to "+b.to,
+   "With delivery rider in "+b.to+" — please keep your phone available",
+   "Delivered to "+b.receiver+", "+b.to+(b.cod?" · COD "+pkr(b.cod)+" collected":"")][i];
+  return '<li class="'+cls+'"><span class="dot">'+mark+'</span><b>'+esc(s)+'</b><br><span class="mut">'+esc(where)+'</span></li>';
+ }).join("");
+ box.innerHTML='<div class="result"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b style="font-size:1.15rem;color:var(--navy)">'+esc(b.tracking)+'</b>'+statusBadge(b.status)+'</div>'
+ +'<p class="mut" style="margin-top:6px">'+esc(b.sender)+' ('+esc(b.from)+') → '+esc(b.receiver)+' ('+esc(b.to)+')<br>'
+ +esc(b.service)+' · '+esc(b.type)+' · '+b.weight+' kg · Charges '+pkr(b.price)+(b.cod?' · COD '+pkr(b.cod):'')+'</p>'
+ +'<ul class="timeline">'+steps+'</ul></div>';
+}
+$("tBtn").addEventListener("click",runTrack);
+$("tInput").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();runTrack()}});
+
+/* ===== Gallery lightbox ===== */
+document.querySelectorAll("figure.gal").forEach(function(fig){
+ fig.addEventListener("click",function(){
+  var img=fig.querySelector("img");
+  $("modalRoot").innerHTML='<div class="modal" id="modal"><div><img src="'+img.src+'" alt="'+esc(img.alt)+'"><p class="cap">'+esc(fig.getAttribute("data-cap"))+'</p><p class="cap"><button class="btn small" type="button" id="modalClose">Close ✕</button></p></div></div>';
+  $("modal").addEventListener("click",function(){$("modalRoot").innerHTML=""});
+ });
+});
+
+/* ===== Admin ===== */
+var loggedIn=false;
+function showAdmin(){
+ $("loginCard").classList.toggle("hidden",loggedIn);
+ $("adminPanel").classList.toggle("hidden",!loggedIn);
+ if(loggedIn)renderAdmin();
+}
+$("loginBtn").addEventListener("click",function(){
+ if($("aUser").value.trim()==="admin"&&$("aPass").value==="admin123"){loggedIn=true;$("loginErr").textContent="";showAdmin();toast("Welcome, Admin!")}
+ else{$("loginErr").textContent="Wrong username or password. Demo login: admin / admin123"}
+});
+$("aPass").addEventListener("keydown",function(e){if(e.key==="Enter")$("loginBtn").click()});
+$("logoutBtn").addEventListener("click",function(){loggedIn=false;showAdmin();toast("Logged out.")});
+$("resetBtn").addEventListener("click",function(){
+ bookings=JSON.parse(JSON.stringify(SAMPLE_BOOKINGS));saveBookings();renderAdmin();toast("Bookings reset to sample data.");
+});
+$("aSearch").addEventListener("input",renderAdmin);
+$("aFilter").addEventListener("change",renderAdmin);
+function renderAdmin(){
+ if(!loggedIn)return;
+ var total=bookings.length,delivered=bookings.filter(function(b){return b.status==="Delivered"}).length;
+ var active=total-delivered,revenue=bookings.reduce(function(s,b){return s+(+b.price||0)},0);
+ var codDue=bookings.filter(function(b){return b.status!=="Delivered"}).reduce(function(s,b){return s+(+b.cod||0)},0);
+ $("adminStats").innerHTML=
+  [["📦 Total Bookings",total],["🚚 Active Parcels",active],["✅ Delivered",delivered],["💰 Charges (sample)",pkr(revenue)]]
+  .map(function(x){return '<div class="card" style="text-align:center"><div class="mut">'+x[0]+'</div><div style="font-size:1.5rem;font-weight:900;color:var(--navy)">'+x[1]+"</div></div>"}).join("")
+  +'<p class="mut" style="grid-column:1/-1">COD still to collect on active parcels: <b>'+pkr(codDue)+'</b> (sample)</p>';
+ var q=($("aSearch").value||"").toLowerCase(),f=$("aFilter").value;
+ var list=bookings.filter(function(b){
+  if(f&&b.status!==f)return false;
+  if(!q)return true;
+  return (b.tracking+" "+b.sender+" "+b.receiver+" "+b.from+" "+b.to+" "+b.service).toLowerCase().indexOf(q)>-1;
+ });
+ $("bookingList").innerHTML=list.length?list.map(function(b){
+  var opts=STATUSES.map(function(s){return '<option'+(s===b.status?" selected":"")+">"+s+"</option>"}).join("");
+  return '<div class="booking"><div class="head"><b style="color:var(--navy);font-size:1.05rem">'+esc(b.tracking)+'</b>'+statusBadge(b.status)
+  +'<span class="mut">'+esc(b.date)+' · '+esc(b.slot)+'</span></div>'
+  +'<p class="mut" style="margin-top:6px"><b>From:</b> '+esc(b.sender)+' ('+esc(b.sPhone)+'), '+esc(b.sAddr)+', '+esc(b.from)
+  +'<br><b>To:</b> '+esc(b.receiver)+' ('+esc(b.rPhone)+'), '+esc(b.rAddr)+', '+esc(b.to)
+  +'<br>'+esc(b.service)+' · '+esc(b.type)+' · '+b.weight+' kg · Charges <b>'+pkr(b.price)+'</b>'
+  +(b.cod?' · COD <b>'+pkr(b.cod)+'</b>':'')+' · '+esc(b.pay)+(b.notes?'<br>Note: '+esc(b.notes):'')+'</p>'
+  +'<div class="acts"><select data-status-for="'+esc(b.tracking)+'" aria-label="New status">'+opts+'</select>'
+  +'<button class="btn small green" type="button" data-update="'+esc(b.tracking)+'">Update Status</button>'
+  +'<button class="btn small ghost" type="button" data-tracknow="'+esc(b.tracking)+'">View Tracking</button>'
+  +'<button class="btn small danger" type="button" data-delete="'+esc(b.tracking)+'">Delete</button></div></div>';
+ }).join(""):'<div class="card"><p class="mut">No bookings match your search/filter.</p></div>';
+}
+$("bookingList").addEventListener("click",function(e){
+ var up=e.target.closest("[data-update]"),del=e.target.closest("[data-delete]");
+ if(up){
+  var code=up.getAttribute("data-update");
+  var sel=document.querySelector('[data-status-for="'+code+'"]');
+  bookings.forEach(function(b){if(b.tracking===code)b.status=sel.value});
+  saveBookings();renderAdmin();toast(code+" status updated to "+sel.value+" — tracking now shows this.");
+ }
+ if(del){
+  var code2=del.getAttribute("data-delete");
+  bookings=bookings.filter(function(b){return b.tracking!==code2});
+  saveBookings();renderAdmin();toast(code2+" deleted.");
+ }
+});
+showAdmin();
+</script>
+</body></html>
